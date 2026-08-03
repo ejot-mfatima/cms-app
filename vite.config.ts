@@ -2,7 +2,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import federation from '@originjs/vite-plugin-federation';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === 'production' ? '/cms-app/' : '/',
   plugins: [
     react(),
     federation({
@@ -19,4 +20,4 @@ export default defineConfig({
     target: 'esnext',
     minify: false,
   },
-});
+}));
